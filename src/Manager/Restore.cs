@@ -55,7 +55,7 @@ sealed class Recovery {
    }
  }
  public static void Switch(Archive db,Snapshot chosen,State expected,bool slotOnly,string seen){
-   if(db.remote!=Game.Remote||db.vault!=Game.History||!Game.Compatible()||!Install.Valid(Game.Retail))throw new IOException(L.T("Unsupported build or path.","版本或路徑不符"));
+   if(db.remote!=Game.Remote||db.vault!=Game.History||!Game.ReferenceBuild()||!Install.Valid(Game.Retail))throw new IOException(L.T("Unsupported build or path.","版本或路徑不符"));
    var verified=Snapshot.Load(chosen.dir,db.vault);
    if(verified.Fingerprint!=chosen.Fingerprint||verified.seed!=chosen.seed||verified.level!=chosen.level)throw new IOException(L.T("Archive has changed.","副本內容已改變"));
    if(slotOnly&&(!CanSwitch(expected,verified)||expected.verifiedAt<File.GetLastWriteTime(Path.Combine(Game.Remote,Snapshot.Slot,"index.save"))))throw new IOException(L.T("Current run and arena must be verified.","僅能在相同場次、相同關卡切換"));

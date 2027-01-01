@@ -162,11 +162,11 @@ sealed partial class MainWindow : Form {
             bool changed=installed&&compatible&&db.Tick(session);
             if(TopMost!=(pid>0 && Visible))TopMost=pid>0 && Visible;
             if(changed&&Visible)RefreshList();
-            status.Text=!compatible?T("Build mismatch · Protection unavailable","版本不符 · 無法提供保護"):
+            status.Text=!compatible?T("Game executable unavailable","無法確認遊戲主程式"):
                 conflict?T("Another mod or a partial install was found","偵測到其他模組或安裝不完整"):
                 !installed?T("Ready to install","可以安裝"):pid==0?T("Installed · Launch from Steam or Play + F8","已安裝 · 可從 Steam 或本視窗啟動"):session.Summary;
             status.ForeColor=(!compatible||conflict||(pid>0&&!session.active))?amber:mint;
-            guide.Text=!compatible?T("Do not rely on the checkpoint until a compatible build is available.","適用的新版推出前，請勿依賴此保護。"):
+            guide.Text=!compatible?T("Check the Steam installation.","請確認 Steam 遊戲安裝。"):
                 conflict?T("No files were overwritten. Check Retail for dinput8.dll or ZKntSdk.dll. The full SDK uses the same filenames.","沒有覆蓋任何檔案。請檢查 Retail 裡的 dinput8.dll 與 ZKntSdk.dll。完整版 SDK 也會用到同名檔案。"):
                 !installed?T("Close the game and select Install. The core loads on game launch. Keep this app open for F8 and local archives.","關閉遊戲後選「安裝保護」。保護隨遊戲載入。F8 與自動封存需要管理器保持開啟。"):
                 T("Pause → Exit to TacSim → Double or Die → Continue Run.\nEnter the simulation to retry from the lounge. The original loss warning still appears.","暫停 → 退出至戰術模擬系統 → 拼死一搏 → 繼續場次。\n走進入口可重試同一關。遊戲原有的進度遺失警告仍會顯示。");

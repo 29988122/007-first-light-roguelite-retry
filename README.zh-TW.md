@@ -4,7 +4,7 @@
 
 在「拼死一搏」（Double or Die）打到一半想重來，可以暫停後退回戰術模擬系統，再從終端機選「繼續場次」。回到同一關的大廳，整個過程不用重開遊戲。
 
-**[下載 Windows 版 ZIP](https://github.com/29988122/007-first-light-roguelite-retry/raw/refs/heads/master/downloads/RogueliteRetry-v3.0.0-beta.1-win64.zip)**　·　[SHA-256 校驗碼](https://github.com/29988122/007-first-light-roguelite-retry/blob/master/downloads/RogueliteRetry-v3.0.0-beta.1-win64.zip.sha256)　·　[自行編譯](BUILD.md)
+**[下載 Windows 版 ZIP](https://github.com/29988122/007-first-light-roguelite-retry/raw/refs/heads/master/downloads/RogueliteRetry-v3.0.0-beta.2-win64.zip)**　·　[SHA-256 校驗碼](https://github.com/29988122/007-first-light-roguelite-retry/blob/master/downloads/RogueliteRetry-v3.0.0-beta.2-win64.zip.sha256)　·　[自行編譯](BUILD.md)
 
 > [!WARNING]
 > 這是非官方單人模組。[IO Interactive 使用者授權條款第 3.1(b) 與 (j) 條](https://ioi.dk/legal/end-user-licence-agreement/007-first-light-eula/localized/007-first-light-eula-english)要求使用與散布模組須取得明確書面許可，違反條款可能影響帳號或服務使用權。本專案不代表官方。請先將存檔另外備份到 Steam 以外的位置。
@@ -36,9 +36,9 @@
 | F8 浮窗與自動封存 | 保持 `RogueliteRetry.exe` 執行即可。用「啟動遊戲與 F8」可以一起使用。單獨從 Steam 開遊戲不會啟動管理器。 |
 | Windows 開機 | 不會加入開機啟動項目、排程或背景服務。 |
 
-遊戲載入 DirectInput 時，[ZKntSDK 載入器](https://github.com/OrfeasZ/ZKntSDK/blob/e4af60005b340b6b36c6fc3d532766b5396de7f8/DirectInputProxy/Src/loader.cpp)會讀取本專案的 `ZKntSdk.dll`。模組核對遊戲版本和對應程式碼後，略過已知的「拼死一搏」第 19 槽清除請求，讓玩家資料裡的續玩登記和存檔一起留下。原遊戲主程式和 Steam 程式庫都不會被改寫。
+遊戲載入 DirectInput 時，[ZKntSDK 載入器](https://github.com/OrfeasZ/ZKntSDK/blob/e4af60005b340b6b36c6fc3d532766b5396de7f8/DirectInputProxy/Src/loader.cpp)會讀取本專案的 `ZKntSdk.dll`。模組確認記憶體位置、十處機器碼和三個 Hook 後，略過已知的「拼死一搏」第 19 槽清除請求，讓玩家資料裡的續玩登記和存檔一起留下。原遊戲主程式和 Steam 程式庫都不會被改寫。
 
-**更新後先當作保護未啟用。** 即使 DLL 還在，遊戲版本也可能已經不相容。請開管理器按「重新整理」。若版本不符，請等相容版本發布，重複複製舊檔仍無法通過檢查。遊戲無法開啟時，先關閉遊戲再選「停用保護」。程式只將核對成功的兩個 DLL 改名為 `.off`，會保留存檔與封存。
+**更新後先當作保護未啟用。** 即使 DLL 還在，遊戲版本也可能已經不相容。請開管理器按「重新整理」。時間戳、映像大小、校驗碼或遊戲檔案雜湊改變都不會單獨停用保護。若關鍵位置改變或 Hook 失敗，請等待相容版。手動寫回存檔仍限已測試的組建。遊戲無法開啟時，先關閉遊戲再選「停用保護」。程式只將核對成功的兩個 DLL 改名為 `.off`，會保留存檔與封存。
 
 ## F8 存檔管理器
 

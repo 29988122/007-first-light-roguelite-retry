@@ -80,6 +80,9 @@ static class Game {
         return File.Exists(file) && (File.GetAttributes(file)&FileAttributes.ReparsePoint)==0 && HashFile(file)==hash;
     }
     public static bool Compatible() {
+        return File.Exists(Exe) && (File.GetAttributes(Exe)&FileAttributes.ReparsePoint)==0;
+    }
+    public static bool ReferenceBuild() {
         return File.Exists(Exe)&&FileVersionInfo.GetVersionInfo(Exe).FileVersion=="1.4.1.0" && Matches(Exe,Build);
     }
     public static int Pid() {

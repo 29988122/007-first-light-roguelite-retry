@@ -8,7 +8,7 @@ Roguelite Retry is an independent, unofficial project. No endorsement by IO Inte
 
 | Component | Source and license |
 | --- | --- |
-| Roguelite Retry v3.0.0-beta.1, including the guest named `ZKntSdk.dll` and the optional Windows application | [Project source](https://github.com/29988122/007-first-light-roguelite-retry), [source ZIP](https://github.com/29988122/007-first-light-roguelite-retry/archive/refs/heads/master.zip), [build instructions](BUILD.md) · [GPL-3.0-or-later](LICENSE) |
+| Roguelite Retry v3.0.0-beta.2, including the guest named `ZKntSdk.dll` and the optional Windows application | [Project source](https://github.com/29988122/007-first-light-roguelite-retry), [source ZIP](https://github.com/29988122/007-first-light-roguelite-retry/archive/refs/heads/master.zip), [build instructions](BUILD.md) · [GPL-3.0-or-later](LICENSE) |
 | MinHook v1.3.4, x64 files compiled into the guest | [Tsuda Kageyu and contributors](https://github.com/TsudaKageyu/minhook/tree/c3fcafdc10146beb5919319d0683e44e3c30d537), [vendored files and original notices](https://github.com/29988122/007-first-light-roguelite-retry/tree/master/third_party/minhook). The runtime package includes `licenses/minhook.txt`. |
 | Unmodified ZKntSDK DirectInputProxy loader, `dinput8.dll` | [Orfeas Zafeiris and contributors, exact source and build files](https://github.com/OrfeasZ/ZKntSDK/tree/e4af60005b340b6b36c6fc3d532766b5396de7f8), [upstream build](https://github.com/OrfeasZ/ZKntSDK/actions/runs/37763993759) · GPL-3.0-or-later. See `licenses/ZKntSDK.txt` and the accompanying third-party notices in the package. |
 

@@ -54,18 +54,21 @@ static void trace(const char *op, int value, int detail, int reason) {
     SetLastError(error);
 }
 
-// Reject other versions, other games, changed call sites and conflicts.
+// Metadata may change on a repack. Check the mapped locations we use.
+static int mapped(uint32_t rva,size_t n,int code) {
+    MEMORY_BASIC_INFORMATION info;
+    uintptr_t addr=(uintptr_t)game+rva;
+    if(!VirtualQuery((void*)addr,&info,sizeof(info)) || info.AllocationBase!=game ||
+       info.State!=MEM_COMMIT || (info.Protect&(PAGE_GUARD|PAGE_NOACCESS)))return 0;
+    if(code && !(info.Protect&(PAGE_EXECUTE_READ|PAGE_EXECUTE_READWRITE|PAGE_EXECUTE_WRITECOPY)))return 0;
+    return n<=info.RegionSize-(addr-(uintptr_t)info.BaseAddress);
+}
 static int same(uint32_t rva, const char *seq, size_t n) {
-    return !memcmp(game+rva,seq,n);
+    return mapped(rva,n,1) && !memcmp(game+rva,seq,n);
 }
 static int supported(void) {
     if (!game || GetModuleHandleW(L"007FirstLight.exe")!=(HMODULE)game) return 0;
-    const IMAGE_DOS_HEADER *dos=(const IMAGE_DOS_HEADER*)game;
-    if (dos->e_magic!=IMAGE_DOS_SIGNATURE || dos->e_lfanew<=0 || dos->e_lfanew>=4096) return 0;
-    const IMAGE_NT_HEADERS64 *pe=(const IMAGE_NT_HEADERS64*)(game+dos->e_lfanew);
-    if(pe->Signature!=IMAGE_NT_SIGNATURE || pe->FileHeader.Machine!=IMAGE_FILE_MACHINE_AMD64 ||
-       pe->FileHeader.TimeDateStamp!=0x6b1fcf6f || pe->OptionalHeader.SizeOfImage!=0x6e8a000 ||
-       pe->OptionalHeader.CheckSum!=66124558) return 0;
+    if (!mapped(MANAGER,sizeof(void*),0) || !mapped(MODEL,sizeof(void*),0))return 0;
     return same(ARENA_DROP,"\x40\x53\x48\x83\xec\x40\x48\x8b\xd9\xb2\x13\x48\x81\xc1\x28\x09",16) &&
            same(ARENA_DROP+18,"\xe8\xb9\x41\x02\x00\x84\xc0\x74\x2f",9) &&
            same(ARENA_DROP+49,"\xb2\x13\x48\x8b\xcb",5) &&
